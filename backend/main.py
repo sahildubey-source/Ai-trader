@@ -84,14 +84,17 @@ async def lifespan(app: FastAPI):
     # Serverless Render Keepalive Loop (calls /health every 10 minutes)
     async def self_ping_loop():
         import httpx
-        port = getattr(settings, "PORT", 8000)
-        url = f"http://127.0.0.1:{port}/api/health"
+        import os
+        # RENDER_EXTERNAL_URL is automatically provided by Render (e.g. https://aitrader-backend-xxx.onrender.com)
+        base_url = os.getenv("RENDER_EXTERNAL_URL", f"http://127.0.0.1:{getattr(settings, 'PORT', 8000)}")
+        url = f"{base_url}/api/health"
+        
         async with httpx.AsyncClient() as client:
             while True:
                 await asyncio.sleep(600)  # 10 minutes
                 try:
                     await client.get(url, timeout=10.0)
-                    logger.debug("Render Keepalive ping successful.")
+                    logger.info(f"Keepalive ping successful to {url}")
                 except Exception as e:
                     logger.warning(f"Keepalive ping failed: {e}")
 
