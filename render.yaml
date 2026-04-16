@@ -2,7 +2,7 @@ services:
   - type: web
     name: aitrader-backend
     env: docker
-    region: ohio
+    region: frankfurt
     plan: free
     dockerContext: ./backend
     dockerfilePath: ./backend/Dockerfile
@@ -21,7 +21,7 @@ services:
   - type: web
     name: aitrader-frontend
     env: docker
-    region: ohio
+    region: frankfurt
     plan: free
     dockerContext: ./frontend
     dockerfilePath: ./frontend/Dockerfile
